@@ -1,0 +1,15 @@
+outlook,temperature,humidity,windy,play
+sunny,mild,low,yes,yes
+sunny,hot,high,yes,no
+sunny,hot,medium,no,no
+sunny,mild,high,no,no
+sunny,cool,low,no,yes
+overcast,mild,high,yes,yes
+overcast,hot,low,no,yes
+overcast,cool,low,yes,yes
+overcast,hot,low,no,yes
+rainy,cool,medium,yes,no
+rainy,cool,low,yes,no
+rainy,mild,medium,no,yes
+rainy,cool,medium,no,yes
+rainy,cool,high,no,yes
