@@ -21,7 +21,51 @@ No scikit-learn code is used inside the algorithms; scikit-learn appears only in
 
 ## Decision tree
 
-_In progress._
+The book's golf example (14 days, *play golf or not?*) reproduced exactly: the root entropy is **0.940**, and
+the information gains are **0.247** for outlook, **0.090** for humidity, **0.048** for windy and **0.029** for
+temperature, the same values the book computes by hand. The highest gain makes *outlook* the root:
+
+<p align="center"><img src="decision_tree/figures/golf_tree.png" width="720" alt="Decision tree learned on the golf data"></p>
+
+```text
+outlook = overcast -> yes (4/4)
+outlook = rainy
+|   windy = no -> yes (3/3)
+|   windy = yes -> no (2/2)
+outlook = sunny
+|   humidity = high -> no (2/2)
+|   humidity = low -> yes (2/2)
+|   humidity = medium -> no (1/1)
+```
+
+**How it works.** At every node the tree tries every candidate split and keeps the one that lowers the
+weighted impurity the most (Hunt's algorithm, greedy and top-down):
+
+- a categorical feature gets one branch per value (ID3); it is used at most once on a path,
+- a numeric feature gets a binary split `x <= t`, where `t` is the midpoint of two consecutive distinct
+  values; all thresholds are scored in one pass with cumulative class counts,
+- growth stops at pure nodes, `max_depth`, `min_samples_split`, `min_samples_leaf` or
+  `min_impurity_decrease`; a value never seen in training falls back to the majority class of the node.
+
+**Against scikit-learn.** The first split on breast cancer and wine is identical (same feature, same
+threshold) for both criteria. Full trees, 5-fold cross-validation on the same folds:
+
+| Dataset | Criterion | Accuracy (ours) | Accuracy (scikit-learn) |
+|---|---|---|---|
+| iris (150 × 4) | entropy | 0.927 | 0.933 |
+| iris | gini | 0.933 | 0.933 |
+| wine (178 × 13) | entropy | 0.955 | 0.950 |
+| wine | gini | 0.933 | 0.927 |
+| breast cancer (569 × 30) | entropy | 0.942 | 0.938 |
+| breast cancer | gini | 0.923 | 0.926 |
+
+The small differences come from ties: when two splits are equally good, scikit-learn picks one at
+random, this implementation takes the first. Fitting is 1–3× slower than scikit-learn's Cython code
+(about 15 ms vs 5 ms on breast cancer).
+
+<p align="center"><img src="decision_tree/figures/iris_decision_regions.png" width="560" alt="Decision regions of a depth-3 tree on iris"></p>
+
+Walkthrough: [`notebooks/01_decision_tree.ipynb`](notebooks/01_decision_tree.ipynb)
 
 ---
 

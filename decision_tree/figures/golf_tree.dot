@@ -1,0 +1,21 @@
+digraph Tree {
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+edge [fontname="Helvetica", fontsize=10];
+0 [label="outlook\nentropy = 0.940\nsamples = 14\nvalue = [5, 9]\nclass = yes", fillcolor="#ffffff"];
+1 [label="entropy = -0.000\nsamples = 4\nvalue = [0, 4]\nclass = yes", fillcolor="#fde2c8"];
+0 -> 1 [label="overcast"];
+2 [label="windy\nentropy = 0.971\nsamples = 5\nvalue = [2, 3]\nclass = yes", fillcolor="#ffffff"];
+3 [label="entropy = -0.000\nsamples = 3\nvalue = [0, 3]\nclass = yes", fillcolor="#fde2c8"];
+2 -> 3 [label="no"];
+4 [label="entropy = -0.000\nsamples = 2\nvalue = [2, 0]\nclass = no", fillcolor="#cfe8fc"];
+2 -> 4 [label="yes"];
+0 -> 2 [label="rainy"];
+5 [label="humidity\nentropy = 0.971\nsamples = 5\nvalue = [3, 2]\nclass = no", fillcolor="#ffffff"];
+6 [label="entropy = -0.000\nsamples = 2\nvalue = [2, 0]\nclass = no", fillcolor="#cfe8fc"];
+5 -> 6 [label="high"];
+7 [label="entropy = -0.000\nsamples = 2\nvalue = [0, 2]\nclass = yes", fillcolor="#fde2c8"];
+5 -> 7 [label="low"];
+8 [label="entropy = -0.000\nsamples = 1\nvalue = [1, 0]\nclass = no", fillcolor="#cfe8fc"];
+5 -> 8 [label="medium"];
+0 -> 5 [label="sunny"];
+}
