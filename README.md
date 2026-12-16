@@ -71,7 +71,38 @@ Walkthrough: [`notebooks/01_decision_tree.ipynb`](notebooks/01_decision_tree.ipy
 
 ## K-Means
 
-_In progress._
+<p align="center"><img src="kmeans/figures/kmeans_steps.gif" width="440" alt="K-Means iterations from a poor random start"></p>
+
+Starting from a poor random start (two centroids in the same group), Lloyd's algorithm still separates
+the three groups after 14 iterations: assign every point to the nearest centroid, move each centroid to
+the mean of its points, repeat until nothing moves.
+
+**Against scikit-learn.** Given the same starting centroids, the result is identical, iteration for
+iteration (same centroids, labels and iteration count; checked in the tests). With k-means++ and
+`n_init=10` on both sides:
+
+| Data | K | Inertia (ours) | Inertia (scikit-learn) | Same clusters (ARI) |
+|---|---|---|---|---|
+| iris (150 × 4) | 3 | 78.851 | 78.851 | 1.000 |
+| blobs (5,000 × 2) | 5 | 7852.956 | 7852.952 | 0.999 |
+| blobs (20,000 × 10) | 8 | 199157.156 | 199157.156 | 1.000 |
+
+**Choosing K and judging the result (iris, the book's example).** The elbow curve bends at K = 3.
+K-Means never sees the species, yet 89.3% of the flowers end up in their species' cluster
+(adjusted Rand index 0.730); setosa is separated perfectly and the 16 mismatches sit on the
+versicolor / virginica border.
+
+<p align="center">
+  <img src="kmeans/figures/iris_elbow.png" width="400" alt="Elbow method on iris">
+  <img src="kmeans/figures/init_comparison.png" width="400" alt="Random vs k-means++ starts">
+</p>
+<p align="center"><img src="kmeans/figures/iris_clusters.png" width="760" alt="Iris species vs K-Means clusters"></p>
+
+The clusters use all four features; the plots show the two petal measurements.
+With plain random starts, 29 of 200 single runs end in a worse local minimum (inertia 142.8–145.5
+instead of 78.85); k-means++ reached the best solution in all 200 runs.
+
+Walkthrough: [`notebooks/02_kmeans.ipynb`](notebooks/02_kmeans.ipynb)
 
 ---
 
