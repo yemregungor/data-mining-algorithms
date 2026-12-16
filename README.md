@@ -92,15 +92,15 @@ K-Means never sees the species, yet 89.3% of the flowers end up in their species
 (adjusted Rand index 0.730); setosa is separated perfectly and the 16 mismatches sit on the
 versicolor / virginica border.
 
-<p align="center">
-  <img src="kmeans/figures/iris_elbow.png" width="400" alt="Elbow method on iris">
-  <img src="kmeans/figures/init_comparison.png" width="400" alt="Random vs k-means++ starts">
-</p>
+<p align="center"><img src="kmeans/figures/iris_elbow.png" width="480" alt="Elbow method on iris"></p>
 <p align="center"><img src="kmeans/figures/iris_clusters.png" width="760" alt="Iris species vs K-Means clusters"></p>
 
 The clusters use all four features; the plots show the two petal measurements.
-With plain random starts, 29 of 200 single runs end in a worse local minimum (inertia 142.8–145.5
-instead of 78.85); k-means++ reached the best solution in all 200 runs.
+
+**Why the start matters.** With plain random starts, 29 of 200 single runs end in a worse local minimum
+(inertia 142.8–145.5 instead of 78.85); k-means++ reached the best solution in all 200 runs.
+
+<p align="center"><img src="kmeans/figures/init_comparison.png" width="480" alt="Random vs k-means++ starts"></p>
 
 Walkthrough: [`notebooks/02_kmeans.ipynb`](notebooks/02_kmeans.ipynb)
 
